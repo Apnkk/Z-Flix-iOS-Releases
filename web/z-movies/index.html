@@ -859,5 +859,102 @@
   </head>
   <body style="background-color: #000000; margin: 0; padding: 0; overflow-x: hidden;">
     <div id="root"></div>
+    <script>
+      (function () {
+        var IOS_MAINTENANCE_LOCK = false;
+        var API_URL = 'https://streaming-api.cardz.workers.dev/site-config';
+        var DEFAULT_MSG = "Le service Z-FLIX ainsi que ses applications sont suspendus pour une durée indéterminée. L'accès au catalogue et à la lecture est actuellement désactivé.";
+        var DISCORD_URL = 'https://discord.gg/W5BZ9ccdav';
+
+        function hideIosChrome() {
+          var ids = ['iosHeader', 'iosDock'];
+          ids.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+          });
+        }
+
+        function renderClosure(msg) {
+          hideIosChrome();
+          var existing = document.getElementById('zflix-ios-closure');
+          if (existing) {
+            var p = existing.querySelector('[data-closure-copy]');
+            if (p) p.textContent = msg || DEFAULT_MSG;
+            return;
+          }
+          var overlay = document.createElement('div');
+          overlay.id = 'zflix-ios-closure';
+          overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;min-height:100dvh;display:flex;flex-direction:column;background:#000000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-sizing:border-box;overflow-y:auto';
+          overlay.innerHTML =
+            '<div style="position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 84% 62% at 50% 18%, rgba(229,9,20,0.16) 0%, rgba(0,0,0,0.88) 60%, #000000 100%)"></div>' +
+            '<header style="position:relative;z-index:2;padding:env(safe-area-inset-top,0px) 20px 0"><div style="height:60px;display:flex;align-items:center;justify-content:space-between"><div style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.11);font-size:12px;font-weight:600;color:rgba(255,255,255,0.85)"><span style="width:7px;height:7px;border-radius:9999px;background:#e50914"></span>Hors ligne</div><span style="font-size:13px;font-weight:600;color:#fff;padding-bottom:4px;border-bottom:2px solid #e50914">Fermeture</span></div></header>' +
+            '<main style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:28px 20px calc(env(safe-area-inset-bottom,20px) + 28px);max-width:460px;margin:0 auto;width:100%;box-sizing:border-box">' +
+              '<div>' +
+                '<div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:16px"><img src="./icon.png" alt="Z-Movies" style="width:30px;height:30px;border-radius:8px;object-fit:cover"/><span style="font-size:26px;font-weight:900;letter-spacing:-0.025em;color:#e50914">Z-MOVIES</span></div>' +
+                '<h1 style="margin:0 0 12px;font-size:clamp(26px,7vw,34px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;color:#ffffff">La diffusion est en pause pour le moment.</h1>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><span style="padding:7px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.88)">Arrêt temporaire</span><span style="padding:7px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.88)">Durée indéterminée</span></div>' +
+              '</div>' +
+              '<div style="background:rgba(12,12,16,0.78);border:1px solid rgba(255,255,255,0.11);border-radius:24px;padding:28px 22px 22px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)">' +
+                '<p style="margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:0.15em;color:#a1a1aa">FERMETURE TEMPORAIRE</p>' +
+                '<h2 style="margin:0 0 8px;font-size:22px;font-weight:800;color:#ffffff">Service suspendu</h2>' +
+                '<p data-closure-copy style="margin:0 0 22px;font-size:14px;line-height:1.55;color:#b8b8c2"></p>' +
+                '<a href="' + DISCORD_URL + '" target="_blank" rel="noopener noreferrer" style="min-height:48px;border-radius:9999px;background:#5865f2;color:#ffffff;font-size:14.5px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center">Rejoindre Discord</a>' +
+                '<button id="zflix-ios-recheck" type="button" style="width:100%;margin-top:10px;min-height:48px;border-radius:9999px;border:1px solid rgba(255,255,255,0.12);background:#ffffff;color:#111113;font-size:14.5px;font-weight:700;cursor:pointer">Vérifier l\'état</button>' +
+                '<p id="zflix-ios-feedback" role="status" aria-live="polite" style="min-height:18px;margin:12px 0 0;font-size:13px;color:#d4d4d8;text-align:center"></p>' +
+              '</div>' +
+            '</main>';
+          overlay.querySelector('[data-closure-copy]').textContent = msg || DEFAULT_MSG;
+          document.body.appendChild(overlay);
+          document.getElementById('zflix-ios-recheck').addEventListener('click', function () {
+            var btn = document.getElementById('zflix-ios-recheck');
+            var fb = document.getElementById('zflix-ios-feedback');
+            btn.disabled = true;
+            btn.textContent = 'Vérification…';
+            fb.textContent = '';
+            checkRemote(function (closed, remoteMsg) {
+              btn.disabled = false;
+              btn.textContent = 'Actualiser le statut';
+              if (closed) {
+                renderClosure(remoteMsg);
+                fb.textContent = 'Toujours fermé pour le moment.';
+              } else {
+                var el = document.getElementById('zflix-ios-closure');
+                if (el) el.remove();
+                var h = document.getElementById('iosHeader');
+                var d = document.getElementById('iosDock');
+                if (h) h.style.display = '';
+                if (d) d.style.display = '';
+              }
+            });
+          });
+        }
+
+        function checkRemote(cb) {
+          fetch(API_URL, { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+              if (!data) { cb(true, DEFAULT_MSG); return; }
+              var remoteMsg = typeof data.maintenanceMessage === 'string' && data.maintenanceMessage.trim() ? data.maintenanceMessage.trim() : DEFAULT_MSG;
+              cb(IOS_MAINTENANCE_LOCK || data.maintenance === true, remoteMsg);
+            })
+            .catch(function () { cb(true, DEFAULT_MSG); });
+        }
+
+        renderClosure(DEFAULT_MSG);
+        document.addEventListener('DOMContentLoaded', function () { hideIosChrome(); });
+        checkRemote(function (closed, msg) {
+          if (closed) {
+            renderClosure(msg);
+          } else {
+            var el = document.getElementById('zflix-ios-closure');
+            if (el) el.remove();
+            var h = document.getElementById('iosHeader');
+            var d = document.getElementById('iosDock');
+            if (h) h.style.display = '';
+            if (d) d.style.display = '';
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
