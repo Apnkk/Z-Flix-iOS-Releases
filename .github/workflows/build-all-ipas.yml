@@ -11,7 +11,7 @@ on:
 jobs:
   build-movies:
     name: Build Z-Movies IPA
-    runs-on: macos-14
+    runs-on: macos-15
     permissions:
       contents: write
     steps:
@@ -97,7 +97,7 @@ jobs:
 
   build-animes:
     name: Build Z-Animes IPA
-    runs-on: macos-14
+    runs-on: macos-15
     permissions:
       contents: write
     steps:
