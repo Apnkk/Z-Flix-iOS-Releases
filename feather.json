@@ -11,26 +11,26 @@
       "bundleIdentifier": "com.zflix.movies",
       "developerName": "Ares",
       "version": "6.1.6",
-      "versionDate": "2026-12-26T20:13:41Z",
+      "versionDate": "2026-12-30T14:02:10Z",
       "versionDescription": "Release v6.1.6: Nouvel \u00e9cran de maintenance \u00e9pur\u00e9 avec polices embarqu\u00e9es.",
       "downloadURL": "https://github.com/Apnkk/Z-Flix-iOS-Releases/releases/download/v6.1.6/Z-Movies.ipa",
       "localizedDescription": "Regardez vos films et s\u00e9ries pr\u00e9f\u00e9r\u00e9s en haute d\u00e9finition sans publicit\u00e9s avec une interface moderne Liquid Glass Apple, lecteur vid\u00e9o HLS int\u00e9gr\u00e9 et fluidit\u00e9 maximale.",
       "iconURL": "https://raw.githubusercontent.com/Apnkk/Z-Flix-iOS-Releases/main/assets/zmovies_icon.png?v=8",
       "tintColor": "E50914",
-      "size": 23242335
+      "size": 23335283
     },
     {
       "name": "Z-Animes",
       "bundleIdentifier": "com.zflix.animes",
       "developerName": "Ares",
       "version": "6.1.7",
-      "versionDate": "2026-12-26T20:13:41Z",
+      "versionDate": "2026-12-30T14:02:10Z",
       "versionDescription": "Release v6.1.7: Nouvel \u00e9cran de maintenance \u00e9pur\u00e9 avec polices embarqu\u00e9es.",
       "downloadURL": "https://github.com/Apnkk/Z-Flix-iOS-Releases/releases/download/v6.1.7/Z-Animes.ipa",
       "localizedDescription": "Le meilleur des animes et mangas en streaming illimit\u00e9, VF et VOSTFR avec l'interface Liquid Glass d'Apple, synchronisation des \u00e9pisodes et lecteur vid\u00e9o optimis\u00e9.",
       "iconURL": "https://raw.githubusercontent.com/Apnkk/Z-Flix-iOS-Releases/main/assets/zanimes_icon.png?v=8",
       "tintColor": "FF6B00",
-      "size": 11808333
+      "size": 11901294
     }
   ]
 }
