@@ -882,27 +882,64 @@
             if (p) p.textContent = msg || DEFAULT_MSG;
             return;
           }
+          if (!document.getElementById('zflix-ios-closure-style')) {
+            var st = document.createElement('style');
+            st.id = 'zflix-ios-closure-style';
+            st.textContent = [
+              "@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('./fonts/instrumentserif-normal-400-latin.woff2') format('woff2')}",
+              "@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('./fonts/instrumentserif-italic-400-latin.woff2') format('woff2')}",
+              "@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('./fonts/inter-normal-400-latin.woff2') format('woff2')}",
+              "#zflix-ios-closure,#zflix-ios-closure *{box-sizing:border-box;margin:0;padding:0}",
+              "#zflix-ios-closure{position:fixed;inset:0;z-index:999999;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:max(22px,env(safe-area-inset-top,0px)) 26px max(22px,env(safe-area-inset-bottom,0px));background:#0a0a0a;color:#f2f2f2;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-y:auto;-webkit-font-smoothing:antialiased;color-scheme:dark}",
+              "#zflix-ios-closure .zic-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a6a6a6}",
+              "#zflix-ios-closure .zic-brand{display:flex;align-items:center;gap:9px;color:#f2f2f2;font-weight:700;font-size:14px;letter-spacing:.02em}",
+              "#zflix-ios-closure .zic-brand img{width:26px;height:26px;object-fit:contain;filter:grayscale(1) brightness(2.2)}",
+              "#zflix-ios-closure .zic-main{display:flex;flex-direction:column;justify-content:center;padding:24px 0}",
+              "#zflix-ios-closure .zic-idx{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8f8f8f;margin-bottom:26px;display:flex;align-items:center;gap:12px}",
+              "#zflix-ios-closure .zic-idx::after{content:'';flex:1;height:1px;background:#262626}",
+              "#zflix-ios-closure h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:58px;line-height:.98;letter-spacing:-.015em;color:#f2f2f2}",
+              "#zflix-ios-closure h1 em{font-style:italic;color:#bdbdbd}",
+              "#zflix-ios-closure .zic-lead{margin-top:26px;font-size:15.5px;line-height:1.65;color:#bdbdbd;max-width:34ch}",
+              "#zflix-ios-closure .zic-meta{margin-top:40px;border-top:1px solid #262626}",
+              "#zflix-ios-closure .zic-meta div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #262626;font-size:14px}",
+              "#zflix-ios-closure .zic-meta span{color:#a6a6a6}",
+              "#zflix-ios-closure .zic-meta b{font-weight:500}",
+              "#zflix-ios-closure .zic-foot{display:grid;gap:10px}",
+              "#zflix-ios-closure .zic-btn{font:inherit;font-size:15.5px;font-weight:600;height:54px;border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}",
+              "#zflix-ios-closure .zic-primary{background:#f2f2f2;color:#0a0a0a;border:1px solid #f2f2f2}",
+              "#zflix-ios-closure .zic-secondary{background:transparent;color:#f2f2f2;border:1px solid #3a3a3a}",
+              "#zflix-ios-closure .zic-btn:disabled{opacity:.7;cursor:progress}",
+              "#zflix-ios-closure .zic-btn:focus-visible{outline:3px solid #8ab4ff;outline-offset:3px}",
+              "#zflix-ios-closure .zic-fb{min-height:18px;text-align:center;font-size:13px;color:#a6a6a6}",
+              "#zflix-ios-closure .zic-f{opacity:0;transform:translateY(12px);animation:zic-f 1s ease forwards}",
+              "#zflix-ios-closure .zic-f2{animation-delay:.15s}#zflix-ios-closure .zic-f3{animation-delay:.3s}",
+              "@keyframes zic-f{to{opacity:1;transform:none}}",
+              "@media (max-height:740px){#zflix-ios-closure h1{font-size:50px}#zflix-ios-closure .zic-meta{margin-top:28px}}",
+              "@media (prefers-reduced-motion:reduce){#zflix-ios-closure *,#zflix-ios-closure *::before,#zflix-ios-closure *::after{animation:none!important}#zflix-ios-closure .zic-f{opacity:1;transform:none}}"
+            ].join('\n');
+            document.head.appendChild(st);
+          }
           var overlay = document.createElement('div');
           overlay.id = 'zflix-ios-closure';
-          overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;min-height:100dvh;display:flex;flex-direction:column;background:#000000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-sizing:border-box;overflow-y:auto';
+          overlay.setAttribute('role', 'dialog');
+          overlay.setAttribute('aria-modal', 'true');
+          overlay.setAttribute('aria-labelledby', 'zflix-ios-closure-title');
           overlay.innerHTML =
-            '<div style="position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 84% 62% at 50% 18%, rgba(229,9,20,0.16) 0%, rgba(0,0,0,0.88) 60%, #000000 100%)"></div>' +
-            '<header style="position:relative;z-index:2;padding:env(safe-area-inset-top,0px) 20px 0"><div style="height:60px;display:flex;align-items:center;justify-content:space-between"><div style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.11);font-size:12px;font-weight:600;color:rgba(255,255,255,0.85)"><span style="width:7px;height:7px;border-radius:9999px;background:#e50914"></span>Hors ligne</div><span style="font-size:13px;font-weight:600;color:#fff;padding-bottom:4px;border-bottom:2px solid #e50914">Fermeture</span></div></header>' +
-            '<main style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:28px 20px calc(env(safe-area-inset-bottom,20px) + 28px);max-width:460px;margin:0 auto;width:100%;box-sizing:border-box">' +
-              '<div>' +
-                '<div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:16px"><img src="./icon.png" alt="Z-Movies" style="width:30px;height:30px;border-radius:8px;object-fit:cover"/><span style="font-size:26px;font-weight:900;letter-spacing:-0.025em;color:#e50914">Z-MOVIES</span></div>' +
-                '<h1 style="margin:0 0 12px;font-size:clamp(26px,7vw,34px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;color:#ffffff">La diffusion est en pause pour le moment.</h1>' +
-                '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><span style="padding:7px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.88)">Arrêt temporaire</span><span style="padding:7px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.88)">Durée indéterminée</span></div>' +
+            '<header class="zic-head"><div class="zic-brand"><img src="./icon.png" alt="Logo Z-MOVIES">Z-MOVIES</div><span>Mobile</span></header>' +
+            '<main class="zic-main">' +
+              '<p class="zic-idx zic-f">Maintenance</p>' +
+              '<h1 id="zflix-ios-closure-title" class="zic-f zic-f2">Patience,<br><em>on revient.</em></h1>' +
+              '<p class="zic-lead zic-f zic-f2" data-closure-copy></p>' +
+              '<div class="zic-meta zic-f zic-f3">' +
+                '<div><span>État</span><b>En maintenance</b></div>' +
+                '<div><span>Retour estimé</span><b>Non communiqué</b></div>' +
               '</div>' +
-              '<div style="background:rgba(12,12,16,0.78);border:1px solid rgba(255,255,255,0.11);border-radius:24px;padding:28px 22px 22px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)">' +
-                '<p style="margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:0.15em;color:#a1a1aa">FERMETURE TEMPORAIRE</p>' +
-                '<h2 style="margin:0 0 8px;font-size:22px;font-weight:800;color:#ffffff">Service suspendu</h2>' +
-                '<p data-closure-copy style="margin:0 0 22px;font-size:14px;line-height:1.55;color:#b8b8c2"></p>' +
-                '<a href="' + DISCORD_URL + '" target="_blank" rel="noopener noreferrer" style="min-height:48px;border-radius:9999px;background:#5865f2;color:#ffffff;font-size:14.5px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center">Rejoindre Discord</a>' +
-                '<button id="zflix-ios-recheck" type="button" style="width:100%;margin-top:10px;min-height:48px;border-radius:9999px;border:1px solid rgba(255,255,255,0.12);background:#ffffff;color:#111113;font-size:14.5px;font-weight:700;cursor:pointer">Vérifier l\'état</button>' +
-                '<p id="zflix-ios-feedback" role="status" aria-live="polite" style="min-height:18px;margin:12px 0 0;font-size:13px;color:#d4d4d8;text-align:center"></p>' +
-              '</div>' +
-            '</main>';
+            '</main>' +
+            '<footer class="zic-foot zic-f zic-f3">' +
+              '<a class="zic-btn zic-primary" href="' + DISCORD_URL + '" target="_blank" rel="noopener noreferrer">Rejoindre Discord</a>' +
+              '<button class="zic-btn zic-secondary" id="zflix-ios-recheck" type="button">Vérifier à nouveau</button>' +
+              '<p class="zic-fb" id="zflix-ios-feedback" role="status" aria-live="polite"></p>' +
+            '</footer>';
           overlay.querySelector('[data-closure-copy]').textContent = msg || DEFAULT_MSG;
           document.body.appendChild(overlay);
           document.getElementById('zflix-ios-recheck').addEventListener('click', function () {
@@ -913,7 +950,7 @@
             fb.textContent = '';
             checkRemote(function (closed, remoteMsg) {
               btn.disabled = false;
-              btn.textContent = 'Actualiser le statut';
+              btn.textContent = 'Vérifier à nouveau';
               if (closed) {
                 renderClosure(remoteMsg);
                 fb.textContent = 'Toujours fermé pour le moment.';
